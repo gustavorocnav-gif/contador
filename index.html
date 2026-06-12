@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Contador de Tempo</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        #contador {
+            display: flex;
+            gap: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .tempo-box {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-width: 70px;
+        }
+        .label {
+            font-size: 12px;
+            color: #777;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tempo decorrido desde o grande dia:</h1>
+    
+    <div id="contador">
+        <div class="tempo-box"><div id="dias">0</div><div class="label">Dias</div></div>
+        <div class="tempo-box"><div id="horas">0</div><div class="label">Horas</div></div>
+        <div class="tempo-box"><div id="minutos">0</div><div class="label">Min</div></div>
+        <div class="tempo-box"><div id="segundos">0</div><div class="label">Seg</div></div>
+    </div>
+
+    <script>
+        // COLOQUE A DATA DO SEU EVENTO AQUI (Ano, Mês - 1, Dia, Hora, Minuto, Segundo)
+        // Atenção: No JavaScript, os meses começam no 0 (Janeiro = 0, Fevereiro = 1, Março = 2, etc.)
+        const dataEvento = new Date(2026, 2, 29, 20, 0, 0); // Exemplo: 1º de Janeiro de 2026 à meia-noite
+
+        function atualizarContador() {
+            const agora = new Date();
+            const diferenca = agora - dataEvento; // Diferença em milissegundos
+
+            // Cálculos matemáticos para converter milissegundos em dias, horas, minutos e segundos
+            const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+            // Atualiza o HTML
+            document.getElementById('dias').innerText = dias;
+            document.getElementById('horas').innerText = horas;
+            document.getElementById('minutos').innerText = minutos;
+            document.getElementById('segundos').innerText = segundos;
+        }
+
+        // Executa a função a cada 1 segundo
+        setInterval(atualizarContador, 1000);
+        atualizarContador(); // Executa imediatamente ao abrir
+    </script>
+</body>
+</html>
